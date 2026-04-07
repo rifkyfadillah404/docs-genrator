@@ -1,0 +1,158 @@
+LAPORAN MANUAL BOOK
+APLIKASI / WEBSITE
+SISTEM INFORMASI PEMINJAMAN ALAT / BARANG
+
+Disusun untuk memenuhi kebutuhan dokumentasi aplikasi berbasis web
+
+Disusun Oleh:
+Muhammad Rifky Fadillah
+
+Tahun 2026
+
+===PAGEBREAK===
+KATA PENGANTAR
+
+Puji syukur ke hadirat Tuhan Yang Maha Esa karena dokumen manual book aplikasi Sistem Informasi Peminjaman Alat / Barang ini dapat disusun dengan baik. Dokumen ini dibuat sebagai bentuk dokumentasi sistem sekaligus panduan penggunaan aplikasi bagi pengguna yang akan mengoperasikan website.
+
+Dokumen ini memuat penjelasan mengenai pendahuluan, kebutuhan sumber daya, pengguna aplikasi, desain sistem, desain database, serta panduan penggunaan fitur-fitur utama. Dengan adanya dokumen ini, diharapkan pengguna dapat memahami alur penggunaan aplikasi secara lebih mudah, terarah, dan sistematis.
+
+Penulis menyadari bahwa dokumen ini masih memiliki kekurangan. Oleh karena itu, kritik dan saran yang membangun sangat diharapkan demi penyempurnaan dokumen ini pada tahap berikutnya. Semoga dokumen ini dapat memberikan manfaat dan menjadi pedoman yang baik dalam penggunaan aplikasi.
+
+Depok, .......... 2026
+
+Penyusun
+
+===PAGEBREAK===
+DAFTAR ISI
+
+KATA PENGANTAR
+DAFTAR ISI
+BAB I PENDAHULUAN
+  1.1 Tujuan Pembuatan Dokumen
+  1.2 Deskripsi Umum Sistem
+BAB II KEBUTUHAN SUMBER DAYA
+  2.1 Perangkat Lunak Pendukung
+  2.2 Perangkat Keras Pendukung
+BAB III PENGGUNA APLIKASI / WEBSITE
+BAB IV DESAIN
+  4.1 Desain Sistem (UML / DFD)
+  4.2 Desain Database (PDM)
+BAB V PANDUAN PENGGUNAAN APLIKASI / WEB
+  5.1 Login dan Registrasi
+  5.2 Dashboard
+  5.3 Manajemen Data Alat
+  5.4 Manajemen Kategori
+  5.5 Pengajuan Peminjaman
+  5.6 Persetujuan dan Penyerahan Alat
+  5.7 Pengembalian Alat
+  5.8 Laporan dan Audit
+  5.9 Manajemen Pengguna
+BAB VI PENUTUP
+
+===PAGEBREAK===
+BAB I
+PENDAHULUAN
+
+1.1 Tujuan Pembuatan Dokumen
+
+Dokumen ini dibuat dengan tujuan untuk memberikan penjelasan mengenai aplikasi Sistem Informasi Peminjaman Alat / Barang, baik dari sisi gambaran umum sistem maupun dari sisi penggunaan fitur-fitur yang tersedia. Selain itu, dokumen ini juga bertujuan menjadi panduan resmi bagi admin, petugas, dan peminjam agar dapat menggunakan aplikasi dengan benar sesuai hak akses masing-masing.
+
+1.2 Deskripsi Umum Sistem
+
+Sistem Informasi Peminjaman Alat / Barang merupakan aplikasi berbasis web yang digunakan untuk mengelola data inventaris alat, data kategori, data pengguna, proses peminjaman, proses pengembalian, perhitungan denda, serta penyajian laporan dan log aktivitas. Sistem ini dibangun untuk menggantikan proses manual agar pengelolaan alat menjadi lebih tertib, cepat, dan mudah dipantau.
+
+Aplikasi ini menggunakan pembagian hak akses berdasarkan peran pengguna, yaitu admin, petugas, dan peminjam. Admin memiliki akses penuh terhadap seluruh fitur. Petugas berfokus pada proses operasional peminjaman dan pengembalian. Peminjam dapat melihat katalog alat yang tersedia, mengajukan peminjaman, dan memantau status pinjamannya.
+
+Secara teknis, aplikasi ini menggunakan React dan TypeScript pada sisi frontend, Express.js pada sisi backend, serta MySQL sebagai basis data. Sistem juga mendukung autentikasi berbasis token, upload foto alat, pencatatan unit alat secara rinci, dan log aktivitas sistem.
+
+===PAGEBREAK===
+BAB II
+KEBUTUHAN SUMBER DAYA
+
+2.1 Perangkat Lunak Pendukung (Software Requirement)
+
+Untuk menjalankan aplikasi ini dibutuhkan beberapa perangkat lunak pendukung, yaitu sistem operasi Windows atau sejenisnya, Node.js, NPM, MySQL Server, dan browser seperti Google Chrome atau Microsoft Edge. Dalam proses pengembangan, aplikasi ini juga memanfaatkan Visual Studio Code dan lingkungan server lokal seperti Laragon.
+
+Komponen perangkat lunak utama yang digunakan dalam aplikasi meliputi React, TypeScript, Vite, Axios, React Router DOM, Zustand, dan React Query pada sisi frontend. Pada sisi backend digunakan Express.js, MySQL2, JSON Web Token, BcryptJS, Multer, Express Validator, CORS, serta Dotenv.
+
+2.2 Perangkat Keras Pendukung (Hardware Requirement)
+
+Kebutuhan perangkat keras minimum untuk menjalankan aplikasi ini adalah komputer atau laptop dengan processor setara Intel Core i3, RAM minimal 4 GB, ruang penyimpanan kosong minimal 2 GB, serta monitor dengan resolusi yang memadai. Jika aplikasi digunakan oleh banyak pengguna, maka dibutuhkan jaringan lokal atau koneksi internet agar sistem dapat diakses bersama-sama.
+
+===PAGEBREAK===
+BAB III
+PENGGUNA APLIKASI / WEBSITE
+
+Pengguna aplikasi dibagi menjadi tiga kelompok utama, yaitu admin, petugas, dan peminjam.
+
+Admin bertugas mengelola seluruh data utama sistem seperti data alat, kategori, pengguna, laporan, serta proses peminjaman dan pengembalian. Petugas bertugas menjalankan proses operasional seperti memeriksa pengajuan, menyetujui atau menolak peminjaman, menyerahkan alat, menerima pengembalian, dan memantau laporan. Peminjam adalah pengguna yang dapat melihat katalog alat, mengajukan peminjaman, dan memantau status peminjaman miliknya.
+
+Dengan adanya pembagian peran tersebut, penggunaan aplikasi menjadi lebih tertib dan aman karena setiap pengguna hanya dapat mengakses fitur sesuai tugasnya.
+
+===PAGEBREAK===
+BAB IV
+DESAIN
+
+4.1 Desain Sistem (UML / DFD)
+
+Secara umum, alur sistem dimulai dari proses login pengguna ke dalam aplikasi. Setelah berhasil masuk, sistem akan menampilkan menu sesuai hak akses pengguna. Admin dan petugas dapat mengelola data master serta transaksi operasional, sedangkan peminjam dapat mengakses katalog alat dan melakukan pengajuan peminjaman.
+
+Proses peminjaman dimulai ketika peminjam memilih alat yang tersedia lalu mengisi form pengajuan. Sistem akan memeriksa ketersediaan stok. Jika stok mencukupi, data peminjaman akan disimpan dengan status pending. Selanjutnya admin atau petugas dapat menyetujui atau menolak pengajuan tersebut. Jika pengajuan disetujui, sistem akan menetapkan unit alat yang dipinjam dan mengubah status transaksi menjadi dipinjam.
+
+Pada proses pengembalian, petugas memeriksa kondisi alat yang dikembalikan. Sistem kemudian menghitung keterlambatan dan denda jika ada. Setelah itu status unit alat diperbarui menjadi tersedia, maintenance, atau hilang sesuai kondisi aktual alat.
+
+4.2 Desain Database (PDM)
+
+Basis data aplikasi terdiri dari beberapa tabel utama yaitu users, categories, tools, tool_units, peminjaman, peminjaman_units, pengembalian, dan log_aktivitas.
+
+Tabel users digunakan untuk menyimpan data pengguna dan perannya. Tabel categories digunakan untuk mengelompokkan alat. Tabel tools menyimpan data utama alat, sedangkan tool_units menyimpan rincian unit alat per barang. Tabel peminjaman mencatat transaksi peminjaman dan tabel peminjaman_units menyimpan unit alat yang terlibat di setiap transaksi. Tabel pengembalian menyimpan data pengembalian, sedangkan log_aktivitas menyimpan riwayat aktivitas sistem untuk kebutuhan audit.
+
+Struktur database ini mendukung pengelolaan inventaris yang lebih detail karena sistem tidak hanya mencatat jenis alat, tetapi juga setiap unit alat yang dipinjam dan dikembalikan.
+
+===PAGEBREAK===
+BAB V
+PANDUAN PENGGUNAAN APLIKASI / WEB
+
+5.1 Login dan Registrasi
+
+Pengguna membuka aplikasi melalui browser, kemudian masuk ke halaman login. Pengguna mengisi email dan password lalu menekan tombol masuk. Jika data benar, sistem akan mengarahkan pengguna ke dashboard sesuai perannya. Apabila belum memiliki akun, pengguna dapat melakukan registrasi dengan mengisi nama, email, password, dan data lain yang dibutuhkan.
+
+5.2 Dashboard
+
+Dashboard merupakan halaman utama setelah login. Pada dashboard, admin dan petugas dapat melihat ringkasan jumlah alat, jumlah peminjaman aktif, keterlambatan, total denda, dan aktivitas terbaru. Sementara itu, peminjam akan melihat informasi singkat mengenai akses cepat ke katalog alat dan riwayat peminjaman.
+
+5.3 Manajemen Data Alat
+
+Pada menu Daftar Alat, admin atau petugas dapat melihat seluruh data inventaris alat. Pengguna juga dapat menambahkan alat baru dengan mengisi nama alat, kategori, asset tag, deskripsi, lokasi, stok, serta mengunggah foto alat. Selain itu, sistem mendukung pencatatan unit alat secara detail sehingga setiap alat dapat memiliki beberapa unit dengan kode masing-masing.
+
+5.4 Manajemen Kategori
+
+Menu kategori digunakan untuk mengelompokkan alat berdasarkan jenisnya. Admin dapat menambahkan, mengubah, atau menghapus kategori sesuai kebutuhan. Pengelompokan ini mempermudah pengelolaan inventaris dan pencarian data alat.
+
+5.5 Pengajuan Peminjaman
+
+Peminjam dapat membuka menu peminjaman lalu membuat pengajuan baru. Pada form yang tersedia, pengguna memilih alat, menentukan jumlah pinjam, tanggal pinjam, tanggal rencana kembali, serta menambahkan catatan jika diperlukan. Setelah disimpan, sistem akan memeriksa ketersediaan stok dan menyimpan data dengan status pending.
+
+5.6 Persetujuan dan Penyerahan Alat
+
+Admin atau petugas dapat membuka detail pengajuan yang berstatus pending. Pada tahap ini, pengajuan dapat disetujui atau ditolak. Jika disetujui, sistem akan melanjutkan ke proses checkout dengan memilih unit alat yang tersedia dan menyimpan kondisi alat saat keluar. Setelah proses selesai, status peminjaman berubah menjadi dipinjam.
+
+5.7 Pengembalian Alat
+
+Ketika alat dikembalikan, petugas membuka data peminjaman aktif lalu memilih proses pengembalian. Petugas mengisi kondisi alat saat kembali serta keterangan tambahan jika ada. Sistem akan menghitung denda secara otomatis jika terjadi keterlambatan dan memperbarui status unit alat sesuai kondisi yang diterima.
+
+5.8 Laporan dan Audit
+
+Menu laporan digunakan untuk melihat data keterlambatan peminjaman, alat yang akan jatuh tempo, utilisasi alat, log aktivitas, dan laporan peminjaman yang dapat dicetak. Fitur ini sangat membantu dalam pemantauan operasional dan evaluasi penggunaan inventaris.
+
+5.9 Manajemen Pengguna
+
+Fitur manajemen pengguna disediakan khusus untuk admin. Pada menu ini admin dapat menambah, mengubah, dan menghapus akun pengguna. Data yang dikelola meliputi nama, email, role, dan password. Dengan fitur ini, admin dapat mengatur akses pengguna ke dalam sistem secara lebih terkontrol.
+
+===PAGEBREAK===
+BAB VI
+PENUTUP
+
+Sistem Informasi Peminjaman Alat / Barang berbasis web ini dirancang untuk membantu proses pengelolaan inventaris, peminjaman, pengembalian, dan pelaporan secara digital. Dengan adanya aplikasi ini, proses kerja menjadi lebih efisien, data lebih tertata, dan pemantauan penggunaan alat menjadi lebih mudah.
+
+Dokumen manual book ini diharapkan dapat menjadi panduan yang jelas bagi seluruh pengguna dalam memanfaatkan aplikasi sesuai peran masing-masing. Ke depan, sistem ini masih dapat dikembangkan lebih lanjut agar semakin sesuai dengan kebutuhan instansi atau organisasi yang menggunakannya.
